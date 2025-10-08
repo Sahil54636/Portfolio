@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sahil Kumar Panda — Developer & Freelancer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f172a;
+      --surface:#1e293b;
+      --card:#1e293b;
+      --text:#f1f5f9;
+      --text-muted:#94a3b8;
+      --accent:#3b82f6;
+      --accent-hover:#2563eb;
+      --accent-glow:rgba(59,130,246,0.3);
+      --gradient:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+      --gradient-blue:linear-gradient(135deg,#3b82f6 0%,#8b5cf6 100%);
+      --radius:16px;
+      --maxw:1200px;
+      --transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      background:var(--bg);
+      color:var(--text);
+      font-family:'Inter',sans-serif;
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+    a{text-decoration:none;color:var(--accent);transition:var(--transition);}
+    a:hover{color:var(--accent-hover);}
+    .container{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+    
+    /* Animated Background */
+    .bg-animation{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      z-index:0;
+      overflow:hidden;
+      pointer-events:none;
+    }
+    .bg-circle{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(80px);
+      opacity:0.15;
+      animation:float 20s infinite ease-in-out;
+    }
+    .bg-circle:nth-child(1){
+      width:400px;
+      height:400px;
+      background:var(--gradient);
+      top:10%;
+      left:10%;
+      animation-delay:0s;
+    }
+    .bg-circle:nth-child(2){
+      width:500px;
+      height:500px;
+      background:var(--gradient-blue);
+      bottom:10%;
+      right:10%;
+      animation-delay:5s;
+    }
+    .bg-circle:nth-child(3){
+      width:300px;
+      height:300px;
+      background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);
+      top:50%;
+      left:50%;
+      animation-delay:10s;
+    }
+    @keyframes float{
+      0%,100%{transform:translate(0,0) scale(1);}
+      33%{transform:translate(30px,-30px) scale(1.1);}
+      66%{transform:translate(-20px,20px) scale(0.9);}
+    }
+
+    /* Content */
+    .content{position:relative;z-index:1;}
+
+    /* Header */
+    header{
+      padding:80px 0 60px;
+      text-align:center;
+    }
+    .hero-title{
+      font-size:56px;
+      font-weight:800;
+      background:linear-gradient(135deg,#667eea,#764ba2,#3b82f6);
+      background-clip:text;
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      margin-bottom:16px;
+      animation:fadeInUp 0.8s ease-out;
+    }
+    .hero-subtitle{
+      font-size:20px;
+      color:var(--text-muted);
+      margin-bottom:32px;
+      animation:fadeInUp 0.8s ease-out 0.2s both;
+    }
+    .nav{
+      display:flex;
+      gap:16px;
+      justify-content:center;
+      flex-wrap:wrap;
+      animation:fadeInUp 0.8s ease-out 0.4s both;
+    }
+    .nav a{
+      padding:12px 24px;
+      background:rgba(59,130,246,0.1);
+      border:2px solid transparent;
+      border-radius:50px;
+      font-weight:600;
+      font-size:14px;
+      letter-spacing:0.5px;
+      transition:var(--transition);
+      position:relative;
+      overflow:hidden;
+    }
+    .nav a::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:-100%;
+      width:100%;
+      height:100%;
+      background:var(--gradient-blue);
+      transition:0.5s;
+      z-index:-1;
+    }
+    .nav a:hover::before{left:0;}
+    .nav a:hover{color:#fff;border-color:var(--accent);transform:translateY(-2px);box-shadow:0 10px 25px var(--accent-glow);}
+
+    @keyframes fadeInUp{
+      from{opacity:0;transform:translateY(30px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+
+    /* Sections */
+    .section{
+      margin-bottom:80px;
+      animation:fadeInUp 0.8s ease-out;
+    }
+    .section-title{
+      font-size:36px;
+      font-weight:700;
+      margin-bottom:24px;
+      text-align:center;
+      position:relative;
+      display:inline-block;
+      left:50%;
+      transform:translateX(-50%);
+    }
+    .section-title::after{
+      content:'';
+      position:absolute;
+      bottom:-8px;
+      left:50%;
+      transform:translateX(-50%);
+      width:60px;
+      height:4px;
+      background:var(--gradient-blue);
+      border-radius:2px;
+    }
+
+    /* Cards */
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:32px;
+      box-shadow:0 4px 20px rgba(0,0,0,0.2);
+      border:1px solid rgba(255,255,255,0.05);
+      transition:var(--transition);
+      backdrop-filter:blur(10px);
+    }
+    .card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 12px 40px rgba(59,130,246,0.2);
+      border-color:rgba(59,130,246,0.3);
+    }
+
+    /* About */
+    #about .card{
+      text-align:center;
+      background:linear-gradient(135deg,rgba(59,130,246,0.1),rgba(139,92,246,0.1));
+    }
+    #about p{
+      font-size:18px;
+      line-height:1.8;
+      color:var(--text-muted);
+    }
+    #about strong{color:var(--text);}
+
+    /* Skills */
+    .skills{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+      gap:16px;
+      margin-top:32px;
+    }
+    .skill{
+      padding:16px 20px;
+      background:rgba(59,130,246,0.1);
+      border:2px solid rgba(59,130,246,0.3);
+      border-radius:12px;
+      font-weight:600;
+      font-size:15px;
+      text-align:center;
+      transition:var(--transition);
+      cursor:pointer;
+      position:relative;
+      overflow:hidden;
+    }
+    .skill::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:-100%;
+      width:100%;
+      height:100%;
+      background:var(--gradient-blue);
+      transition:0.4s;
+      z-index:-1;
+    }
+    .skill:hover::before{left:0;}
+    .skill:hover{
+      transform:scale(1.05) translateY(-4px);
+      color:#fff;
+      border-color:transparent;
+      box-shadow:0 8px 20px var(--accent-glow);
+    }
+
+    /* Projects */
+    .projects{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:28px;
+      margin-top:32px;
+    }
+    .project-card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:28px;
+      border:1px solid rgba(255,255,255,0.05);
+      transition:var(--transition);
+      position:relative;
+      overflow:hidden;
+    }
+    .project-card::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:4px;
+      background:var(--gradient-blue);
+      transform:scaleX(0);
+      transition:0.4s;
+    }
+    .project-card:hover::before{transform:scaleX(1);}
+    .project-card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 12px 40px rgba(59,130,246,0.25);
+      border-color:rgba(59,130,246,0.4);
+    }
+    .project-card h3{
+      font-size:22px;
+      margin-bottom:12px;
+      color:var(--text);
+    }
+    .project-card p{
+      color:var(--text-muted);
+      line-height:1.7;
+    }
+
+    /* Contact Form */
+    .contact-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:32px;
+      margin-top:32px;
+    }
+    @media(max-width:992px){
+      .contact-grid{grid-template-columns:1fr;}
+    }
+    .contact-form{
+      background:var(--card);
+      padding:32px;
+      border-radius:var(--radius);
+      border:1px solid rgba(255,255,255,0.05);
+    }
+    .contact-form input,
+    .contact-form textarea{
+      width:100%;
+      padding:14px 18px;
+      margin-bottom:16px;
+      background:rgba(255,255,255,0.05);
+      border:2px solid rgba(255,255,255,0.1);
+      border-radius:10px;
+      font-size:15px;
+      color:var(--text);
+      font-family:'Inter',sans-serif;
+      transition:var(--transition);
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus{
+      outline:none;
+      border-color:var(--accent);
+      background:rgba(59,130,246,0.05);
+      box-shadow:0 0 0 4px var(--accent-glow);
+    }
+    .contact-form textarea{
+      resize:vertical;
+      min-height:120px;
+    }
+    .contact-form button{
+      width:100%;
+      padding:14px 24px;
+      background:var(--gradient-blue);
+      color:#fff;
+      border:none;
+      border-radius:10px;
+      font-weight:700;
+      font-size:16px;
+      cursor:pointer;
+      transition:var(--transition);
+      text-transform:uppercase;
+      letter-spacing:1px;
+    }
+    .contact-form button:hover{
+      transform:translateY(-2px);
+      box-shadow:0 10px 30px var(--accent-glow);
+    }
+    .contact-form button:active{transform:translateY(0);}
+    
+    #status{
+      margin-top:12px;
+      padding:12px;
+      border-radius:8px;
+      font-size:14px;
+      text-align:center;
+      font-weight:600;
+    }
+    #status.success{
+      background:rgba(34,197,94,0.2);
+      color:#86efac;
+      border:1px solid rgba(34,197,94,0.3);
+    }
+    #status.error{
+      background:rgba(239,68,68,0.2);
+      color:#fca5a5;
+      border:1px solid rgba(239,68,68,0.3);
+    }
+
+    .contact-info{
+      background:var(--card);
+      padding:32px;
+      border-radius:var(--radius);
+      border:1px solid rgba(255,255,255,0.05);
+    }
+    .contact-info h3{
+      font-size:24px;
+      margin-bottom:20px;
+      color:var(--text);
+    }
+    .contact-method{
+      display:flex;
+      align-items:center;
+      padding:16px 0;
+      border-bottom:1px solid rgba(255,255,255,0.05);
+      transition:var(--transition);
+    }
+    .contact-method:last-child{border-bottom:none;}
+    .contact-method:hover{padding-left:8px;color:var(--accent);}
+    .contact-method span{
+      font-size:24px;
+      margin-right:16px;
+      width:40px;
+      text-align:center;
+    }
+    .contact-method a{
+      color:var(--text-muted);
+      font-weight:500;
+    }
+    .contact-method:hover a{color:var(--accent);}
+
+    /* Resume */
+    .resume-card{
+      text-align:center;
+      background:linear-gradient(135deg,rgba(102,126,234,0.1),rgba(118,75,162,0.1));
+    }
+    .resume-btn{
+      display:inline-block;
+      margin-top:24px;
+      padding:16px 40px;
+      background:var(--gradient-blue);
+      color:#fff;
+      border-radius:50px;
+      font-weight:700;
+      font-size:16px;
+      transition:var(--transition);
+      text-transform:uppercase;
+      letter-spacing:1px;
+      box-shadow:0 8px 20px rgba(59,130,246,0.3);
+    }
+    .resume-btn:hover{
+      transform:translateY(-4px);
+      box-shadow:0 12px 30px rgba(59,130,246,0.5);
+    }
+
+    /* Footer */
+    footer{
+      text-align:center;
+      padding:40px 0;
+      color:var(--text-muted);
+      border-top:1px solid rgba(255,255,255,0.05);
+      margin-top:80px;
+    }
+
+    /* Responsive */
+    @media(max-width:768px){
+      .hero-title{font-size:36px;}
+      .hero-subtitle{font-size:16px;}
+      .section-title{font-size:28px;}
+      .contact-grid{grid-template-columns:1fr;}
+      .nav{gap:12px;}
+      .nav a{padding:10px 18px;font-size:13px;}
+      .skills{grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:12px;}
+      .projects{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-animation">
+    <div class="bg-circle"></div>
+    <div class="bg-circle"></div>
+    <div class="bg-circle"></div>
+  </div>
+
+  <div class="content">
+    <div class="container">
+      <header>
+        <h1 class="hero-title">Sahil Kumar Panda</h1>
+        <p class="hero-subtitle">Web & WordPress Developer • Python • PHP • SQL • Crypto Enthusiast • Freelancer</p>
+        <nav class="nav">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+          <a href="#resume">Resume</a>
+        </nav>
+      </header>
+
+      <!-- About Section -->
+      <section id="about" class="section">
+        <h2 class="section-title">About Me</h2>
+        <div class="card">
+          <p>Hello! I'm <strong>Sahil Kumar Panda</strong>, a passionate web developer and freelancer based in Balasore, Odisha. I specialize in building responsive WordPress websites, developing backend APIs, writing Python scripts, optimizing SQL databases, and integrating crypto solutions for clients. I love creating solutions that are not only functional but also elegant and user-friendly.</p>
+          <p>With years of experience in web development and a keen eye for detail, I help businesses and individuals bring their digital visions to life. Let's build something amazing together!</p>
+        </div>
+      </section>
+
+      <!-- Skills Section -->
+      <section id="skills" class="section">
+        <h2 class="section-title">Skills & Expertise</h2>
+        <div class="card">
+          <div class="skills">
+            <div class="skill">WordPress</div>
+            <div class="skill">HTML5</div>
+            <div class="skill">CSS3</div>
+            <div class="skill">PHP</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">SQL</div>
+            <div class="skill">Python</div>
+            <div class="skill">Crypto</div>
+            <div class="skill">API Design</div>
+            <div class="skill">WooCommerce</div>
+            <div class="skill">SEO</div>
+            <div class="skill">Git</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects" class="section">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="projects">
+          <div class="project-card">
+            <h3>WordPress E-Commerce Store</h3>
+            <p>Developed a full-featured WooCommerce store with custom theme, payment gateway integration, inventory management, and comprehensive SEO optimization for maximum visibility.</p>
+          </div>
+          <div class="project-card">
+            <h3>SQL Database Optimization</h3>
+            <p>Redesigned database architecture with optimized indexes and queries for a high-traffic application, reducing report generation time from minutes to seconds.</p>
+          </div>
+          <div class="project-card">
+            <h3>Python Automation Suite</h3>
+            <p>Created comprehensive Python automation scripts for data scraping, processing, and scheduled reporting with seamless Google Sheets integration and email notifications.</p>
+          </div>
+          <div class="project-card">
+            <h3>Crypto Payment Gateway</h3>
+            <p>Integrated cryptocurrency payment solutions for e-commerce platforms, supporting multiple coins with real-time conversion and secure transaction handling.</p>
+          </div>
+          <div class="project-card">
+            <h3>Custom CMS Development</h3>
+            <p>Built a custom content management system using PHP and MySQL with role-based access control, media management, and intuitive admin interface.</p>
+          </div>
+          <div class="project-card">
+            <h3>REST API Development</h3>
+            <p>Designed and implemented RESTful APIs for mobile applications with JWT authentication, rate limiting, and comprehensive documentation.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="section">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-grid">
+          <div class="contact-form">
+            <h3 style="margin-bottom:20px;color:var(--text);">Send a Message</h3>
+            <form onsubmit="handleContact(event)">
+              <input type="text" id="name" placeholder="Your Name" required />
+              <input type="email" id="email" placeholder="Your Email" required />
+              <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+              <button type="submit">Send Message</button>
+              <div id="status"></div>
+            </form>
+          </div>
+          <div class="contact-info">
+            <h3>Contact Information</h3>
+            <div class="contact-method">
+              <span>📱</span>
+              <div>
+                <strong>Telegram</strong><br>
+                <a href="https://t.me/Sahil54634" target="_blank">@Sahil54634</a>
+              </div>
+            </div>
+            <div class="contact-method">
+              <span>💬</span>
+              <div>
+                <strong>WhatsApp</strong><br>
+                <a href="https://wa.me/918260143189" target="_blank">+91 82601 43189</a>
+              </div>
+            </div>
+            <div class="contact-method">
+              <span>✉️</span>
+              <div>
+                <strong>Email</strong><br>
+                <a href="mailto:sahilpanda897@gmail.com">sahilpanda897@gmail.com</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Resume Section -->
+      <section id="resume" class="section">
+        <h2 class="section-title">Resume</h2>
+        <div class="card resume-card">
+          <p style="font-size:18px;color:var(--text-muted);">Download my comprehensive resume to view my complete profile, detailed skills, certifications, and full project portfolio.</p>
+          <a href="resume.pdf" download class="resume-btn">Download Resume</a>
+        </div>
+      </section>
+
+      <footer>
+        <p>© 2025 Sahil Kumar Panda — Crafted with passion & precision</p>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    function handleContact(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const statusEl = document.getElementById('status');
+      
+      statusEl.textContent = '';
+      statusEl.className = '';
+      
+      if (!name || !email || !message) {
+        statusEl.textContent = '⚠️ Please fill all fields';
+        statusEl.className = 'error';
+        return;
+      }
+      
+      const text = encodeURIComponent(`Hi Sahil! 👋\n\nI'm ${name} (${email})\n\n${message}`);
+      
+      const choice = confirm('📱 Choose your preferred contact method:\n\n✅ OK = Telegram\n❌ Cancel = WhatsApp');
+      
+      let url;
+      if (choice) {
+        url = `https://t.me/Sahil54634?text=${text}`;
+      } else {
+        url = `https://wa.me/918260143189?text=${text}`;
+      }
+      
+      window.open(url, '_blank');
+      
+      statusEl.textContent = '✨ Message prepared successfully!';
+      statusEl.className = 'success';
+      
+      setTimeout(() => {
+        document.getElementById('name').value = '';
+        document.getElementById('email').value = '';
+        document.getElementById('message').value = '';
+        statusEl.textContent = '';
+        statusEl.className = '';
+      }, 3000);
+    }
+
+    // Smooth scroll with offset
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Intersection Observer for animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.section').forEach(section => {
+      section.style.opacity = '0';
+      section.style.transform = 'translateY(30px)';
+      section.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+      observer.observe(section);
+    });
+  </script>
+</body>
+</html>
